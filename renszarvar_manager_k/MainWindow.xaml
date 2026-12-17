@@ -1,0 +1,90 @@
+﻿<Window x:Class="renszarvar_manager_k.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:renszarvar_manager_k"
+        mc:Ignorable="d"
+        Title="Mikulás rénszarvas-nyilvántartója" Height="550" Width="900" WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <Style TargetType="Label">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Foreground" Value="DarkGreen"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style TargetType="ListBox">
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Background" Value="WhiteSmoke"/>
+            <Setter Property="Foreground" Value="DarkSlateGray"/>
+        </Style>
+        <Style TargetType="Separator">
+            <Setter Property="Margin" Value="5"/>
+        </Style>
+        <Style TargetType="Label" x:Key="title">
+            <Setter Property="FontSize" Value="28"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="DarkRed"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="Label" x:Key="subtitle">
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="22"/>
+        </Style>
+        <Style TargetType="Button" x:Key="red">
+            <Setter Property="Background" Value="DarkRed"/>
+        </Style>
+        <Style TargetType="Button" x:Key="green">
+            <Setter Property="Background" Value="ForestGreen"/>
+        </Style>
+        <Style TargetType="Button" x:Key="oeange">
+            <Setter Property="Background" Value="DarkOrange"/>
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Label Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="2" Content="Mikulás rénszarvas-nyilvántartója"/>
+        <Grid Grid.Row="1" Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Label Grid.Row="0" Content="Rénszarvasok"/>
+            
+            <ListBox Grid.Row="1" ItemsSource="{Binding ReindeerList}" SelectedItem="{Binding SelectedItem}" SelectionMode="Single"/>
+            <Label Grid.Row="2" Content="Darab"/>
+        </Grid>
+        <StackPanel Grid.Row="1" Grid.Column="1">
+            <Label Content="Rénszarvasok kezelése"/>
+            <Separator/>
+            <Label Content="ÚJ RÉNSZARVAS"/>
+            <TextBox Text="{Binding NewItem,UpdateSourceTrigger=PropertyChanged}"/>
+            <Button Content="Add" Command="{Binding AddCommand}"/>
+            <Separator/>
+            <Button Content="Rénszarvas törlése" Command="{Binding DeleteCommand}"/>
+            <Button Content="Minden törlése" Command="{Binding ClearCommad}"/>
+        </StackPanel>
+    </Grid>
+</Window>
